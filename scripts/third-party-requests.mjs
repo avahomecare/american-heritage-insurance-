@@ -8,7 +8,7 @@
  *   (a) fresh load, no consent: no request leaves the site origin, on every route,
  *       including after typing into the contact and quote forms
  *   (b) after Reject: still none, including after full navigations and one in-app link
- *   (c) after Accept: only the disclosed platform script hosts
+ *   (c) after Accept: still no third-party hosts. Accept only stores the choice.
  *   FormSubmit is recorded separately. The test aborts that POST so it is not delivered.
  */
 import { mkdirSync } from "node:fs";
@@ -44,9 +44,6 @@ const routes = [
   "/card",
   "/faq",
 ];
-
-/** Hosts allowed only after Accept. Anything else is a failure. */
-const allowAfterAccept = new Set(["grok.com", "app-builder-deployer.grok.com"]);
 
 const failures = [];
 function fail(message, detail) {
@@ -182,6 +179,10 @@ try {
       const iframes = await page.locator("iframe").count();
       const docCookie = await page.evaluate(() => document.cookie);
       if (result.status >= 400) fail(`${route} returned ${result.status}`);
+      const markup = await page.content();
+      if (markup.includes("grok-app-builder/extensions.js")) {
+        fail(`${route} still includes the extensions script`);
+      }
       if (googleFontLinks) fail(`${route} still links Google Fonts`, googleFontLinks);
       if (iframes) fail(`${route} has an iframe`, iframes);
       if (docCookie) report.cookies.push({ route, cookie: docCookie });
@@ -267,12 +268,15 @@ try {
       await page.waitForTimeout(800);
     }
     stop();
-    const bad = unexpected(bucket, allowAfterAccept);
-    if (bad.length) fail("unexpected third-party request after Accept", summarize(bad));
+    const bad = unexpected(bucket, new Set());
+    if (bad.length) fail("third-party request after Accept", summarize(bad));
     const hosts = new Set(bucket.map((event) => event.host));
-    if (!hosts.has("grok.com")) fail("Accept did not load the disclosed grok.com script", summarize(bucket));
     const before = bucket.slice(0, beforeClick);
     if (before.length) fail("third-party request before the Accept click", summarize(before));
+    const markup = await page.content();
+    if (markup.includes("grok-app-builder/extensions.js")) {
+      fail("extensions script present after Accept");
+    }
     report.afterAccept = {
       hosts: [...hosts].sort(),
       beforeClick: summarize(before).hosts,

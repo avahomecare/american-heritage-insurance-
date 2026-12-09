@@ -20,26 +20,8 @@ export function writeConsentChoice(choice: ConsentChoice) {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
   } catch {
-    // If storage is blocked, optional scripts stay off unless this page already accepted.
+    // If storage is blocked, the banner can still be used for this view.
   }
-}
-
-/** Promote consent-blocked script tags after the visitor accepts. */
-export function activateConsentScripts() {
-  const nodes = document.querySelectorAll<HTMLScriptElement>(
-    'script[type="text/plain"][data-consent="non-essential"][data-src]',
-  );
-  nodes.forEach((node) => {
-    if (node.dataset.activated === "1") return;
-    const src = node.dataset.src;
-    if (!src) return;
-    const script = document.createElement("script");
-    script.src = src;
-    script.defer = true;
-    if (node.dataset.projectId) script.dataset.projectId = node.dataset.projectId;
-    node.dataset.activated = "1";
-    document.head.appendChild(script);
-  });
 }
 
 export function requestCookieSettings() {

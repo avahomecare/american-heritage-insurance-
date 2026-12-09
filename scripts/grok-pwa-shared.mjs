@@ -200,16 +200,15 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
   ];
 }
 
-export const GROK_EXTENSIONS_SCRIPT_SRC = "https://grok.com/grok-app-builder/extensions.js";
-
 export function readGrokProjectId() {
   const fromProcess = typeof process !== "undefined" ? process.env?.VITE_PROJECT_ID : "";
   return String(fromProcess ?? "").trim();
 }
 
 export function readGrokExtensionsEnabled() {
-  const fromProcess = typeof process !== "undefined" ? process.env?.VITE_GROK_EXTENSIONS : "";
-  return String(fromProcess ?? "").trim() !== "0";
+  // Permanently off. Do not consult VITE_GROK_EXTENSIONS: an unset or "1"
+  // value must not put grok-app-builder/extensions.js back in the document.
+  return false;
 }
 
 export function readXCreator() {
@@ -232,36 +231,13 @@ export function grokXCreatorHeadTags(creator = readXCreator(), creatorId = readX
   ];
 }
 
-/**
- * Non-executable placeholder for the platform credit script.
- * A real `src` would contact grok.com while the HTML is parsed, before the
- * visitor chooses. The site's consent banner promotes this tag after Accept.
- */
-export function blockedGrokExtensionsTag(projectId = "") {
-  const raw = String(projectId ?? "").trim();
-  const id = raw ? ` data-project-id="${escapeHtml(raw)}"` : "";
-  return `<script type="text/plain" data-consent="non-essential" data-src="${GROK_EXTENSIONS_SCRIPT_SRC}"${id}></script>`;
-}
-
-/** Turn an executable extensions.js tag into the consent placeholder. */
-export function blockExecutableExtensionsScript(html) {
-  return String(html).replace(/<script\b([^>]*)>\s*<\/script>/gi, (full, attrs) => {
-    if (!/\/grok-app-builder\/extensions\.js/i.test(attrs)) return full;
-    if (!/(?:^|\s)src\s*=\s*["'][^"']*\/grok-app-builder\/extensions\.js/i.test(attrs)) return full;
-    const project = attrs.match(/data-project-id\s*=\s*["']([^"']*)["']/i);
-    return blockedGrokExtensionsTag(project ? project[1] : "");
-  });
-}
-
-/** Platform "Created with Grok" banner — injected into every HTML document. */
+/** Project id meta only. The extensions.js script is never added. */
 export function grokExtensionsHeadTags(projectId = readGrokProjectId()) {
   const id = escapeHtml(projectId);
   const tags = [];
   if (projectId) {
     tags.push(`<meta name="grok-project-id" content="${id}">`);
   }
-  if (!readGrokExtensionsEnabled()) return tags;
-  tags.push(blockedGrokExtensionsTag(projectId));
   return tags;
 }
 
@@ -462,10 +438,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
-  next = readGrokExtensionsEnabled()
-    ? blockExecutableExtensionsScript(next)
-    : stripGrokExtensionsScript(next);
+  let next = stripGrokExtensionsScript(stripShareMetaTags(html));
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {

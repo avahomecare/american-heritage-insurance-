@@ -50,7 +50,8 @@ function PrivacyPage() {
           </p>
           <p>
             This site stores your cookie choice in this browser (local storage, not an advertising
-            cookie). Optional third-party content stays off until you accept. Details are on the{" "}
+            cookie). Accept and Reject only record that choice. The site does not load third-party
+            analytics or advertising. Details are on the{" "}
             <Link to="/cookies" className="text-gold underline-offset-4 hover:underline">
               Cookie policy
             </Link>

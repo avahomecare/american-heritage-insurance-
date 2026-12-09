@@ -37,26 +37,18 @@ function CookiesPage() {
               <span className="text-ink">{CONSENT_STORAGE_KEY}</span>. The value is either accepted
               or rejected. It records the choice you make on the cookie banner. It stays on this
               device and is not sent to an advertising network. The banner cannot remember a choice
-              without it, so the value is kept even if you reject optional content. The site does
-              not set an HTTP cookie for that choice.
+              without it. The site does not set an HTTP cookie for that choice.
             </p>
             <p>
               Change the choice with{" "}
               <CookieSettingsButton className="inline bg-transparent p-0 text-gold underline-offset-4 hover:underline" />{" "}
-              in the footer of any page, or clear site data for this website in your browser. A new
-              choice takes effect on the next view of the page.
+              in the footer of any page, or clear site data for this website in your browser.
             </p>
-            <h2 className="pt-4 text-2xl text-ink">Optional third-party content</h2>
+            <h2 className="pt-4 text-2xl text-ink">Third-party scripts</h2>
             <p>
-              Until you choose Accept, the site does not load optional scripts from other companies.
-              If you choose Reject, it still does not load them.
-            </p>
-            <p>
-              If you choose Accept, the site may load a script from grok.com
-              (grok-app-builder/extensions.js). That script can show a small platform credit. When
-              this site has a project id, the script may also ask app-builder-deployer.grok.com
-              whether that credit should appear. It is not an advertising pixel. If you switch to
-              Reject, the script is not loaded the next time a page opens.
+              This site does not load third-party analytics, advertising, or other optional scripts.
+              Accept and Reject only record the choice stored on this device. Neither choice turns
+              on an outside script.
             </p>
             <p>
               The site does not use Google Analytics, Google Tag Manager, advertising pixels, or

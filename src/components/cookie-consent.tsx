@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import {
-  activateConsentScripts,
   consumeCookieSettingsRequest,
   onCookieSettingsRequest,
   readConsentChoice,
@@ -35,7 +34,6 @@ export function CookieConsent() {
     const reopen = consumeCookieSettingsRequest();
     setChoice(stored);
     setOpen(stored === null || reopen);
-    if (stored === "accepted") activateConsentScripts();
     setReady(true);
     return onCookieSettingsRequest(() => setOpen(true));
   }, []);
@@ -61,15 +59,9 @@ export function CookieConsent() {
   }, [open]);
 
   function choose(next: ConsentChoice) {
-    const previous = readConsentChoice();
     writeConsentChoice(next);
     setChoice(next);
-    if (previous && previous !== next) {
-      window.location.reload();
-      return;
-    }
-    if (next === "accepted") activateConsentScripts();
-    setStatus(next === "accepted" ? "Optional content allowed." : "Optional content blocked.");
+    setStatus(next === "accepted" ? "Choice saved: Accept." : "Choice saved: Reject.");
     setOpen(false);
   }
 
@@ -108,8 +100,9 @@ export function CookieConsent() {
               Cookies on this site
             </h2>
             <p id={textId} className="mt-2 text-sm leading-relaxed text-ink-soft">
-              We save your choice in this browser. Optional third-party content stays off until you
-              accept. Quote and contact forms send what you submit only when you press send.
+              This site stores only your choice on this device. It does not load third-party
+              analytics or advertising. Accept or Reject records that choice. Quote and contact
+              forms send what you submit only when you press send.
               {current ? ` Current choice: ${current}.` : ""}{" "}
               <Link to="/cookies" className="text-gold underline-offset-4 hover:underline">
                 Cookie policy
