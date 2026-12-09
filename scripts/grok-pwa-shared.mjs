@@ -158,11 +158,15 @@ export function renderInstallPageHtml(template, { host, url } = {}) {
 }
 
 export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
+  // This site is installed from a custom domain, which does not encode a
+  // display name. The manifest name is the brokerage, and it must be non-empty.
+  void hostHeader;
+  const name = "American Heritage Insurance Brokers";
+  const shortName = "American Heritage";
   return JSON.stringify(
     {
       name,
-      short_name: name,
+      short_name: shortName,
       id: "/",
       start_url: "/",
       scope: "/",
