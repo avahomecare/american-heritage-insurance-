@@ -1,5 +1,44 @@
 @import "tailwindcss";
 
+/* Self-hosted faces. Files come from @fontsource and are emitted with this stylesheet. */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2")
+    format("woff2");
+}
+
 @theme {
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;

@@ -73,8 +73,6 @@ function ContactPage() {
     }
   }
 
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(office.address)}&output=embed`;
-
   return (
     <PageShell>
       <section className="relative overflow-hidden">
@@ -178,14 +176,22 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <iframe
-          title="Map of American Heritage Insurance Brokers, Inc."
-          src={mapSrc}
-          className="h-80 w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      <section className="border-t border-line bg-paper-2">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-2xl text-ink">Office location</h2>
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-ink-soft">{office.address}</p>
+            <p className="mt-2 text-sm text-muted">Opens in Google Maps only if you use the link.</p>
+          </div>
+          <a
+            href={office.mapsHref}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-11 items-center justify-center border border-navy px-5 text-sm font-medium text-navy hover:bg-navy hover:text-cream"
+          >
+            Open in Google Maps
+          </a>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-8">

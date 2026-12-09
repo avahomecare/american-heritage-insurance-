@@ -15,6 +15,7 @@ import { Route as CardRouteImport } from './routes/card'
 import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as CommercialRouteImport } from './routes/commercial'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CoverageRouteImport } from './routes/coverage'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -54,6 +55,11 @@ const CommercialRoute = CommercialRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoverageRoute = CoverageRouteImport.update({
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/clients': typeof ClientsRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/coverage': typeof CoverageRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/clients': typeof ClientsRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/coverage': typeof CoverageRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/clients': typeof ClientsRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/coverage': typeof CoverageRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/commercial'
     | '/contact'
+    | '/cookies'
     | '/coverage'
     | '/faq'
     | '/privacy'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/commercial'
     | '/contact'
+    | '/cookies'
     | '/coverage'
     | '/faq'
     | '/privacy'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/commercial'
     | '/contact'
+    | '/cookies'
     | '/coverage'
     | '/faq'
     | '/privacy'
@@ -226,6 +238,7 @@ export interface RootRouteChildren {
   ClientsRoute: typeof ClientsRoute
   CommercialRoute: typeof CommercialRoute
   ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
   CoverageRoute: typeof CoverageRoute
   FaqRoute: typeof FaqRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -280,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coverage': {
@@ -362,6 +382,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClientsRoute: ClientsRoute,
   CommercialRoute: CommercialRoute,
   ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
   CoverageRoute: CoverageRoute,
   FaqRoute: FaqRoute,
   PrivacyRoute: PrivacyRoute,

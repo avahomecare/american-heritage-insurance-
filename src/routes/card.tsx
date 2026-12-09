@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Logo } from "@/components/logo";
 import { licenses, office } from "@/lib/content";
 
@@ -63,6 +64,15 @@ function CardPage() {
         <footer className="border-t border-[#c4a36a]/40 px-6 py-6">
           <p className="text-base text-[#e7e1d6]">{office.hours}</p>
           <p className="mt-2 text-sm text-[#e7e1d6]">Colorado Agency License #{licenses.agencyNumber}</p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <Link to="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+              Privacy
+            </Link>
+            <Link to="/cookies" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+              Cookie policy
+            </Link>
+            <CookieSettingsButton className="inline-flex min-h-11 items-center bg-transparent p-0 underline-offset-4 hover:underline" />
+          </p>
           <a
             href="/ahib.vcf"
             className="mt-6 inline-flex min-h-11 items-center border border-[#c4a36a] px-4 text-[#c4a36a] hover:bg-white/10"

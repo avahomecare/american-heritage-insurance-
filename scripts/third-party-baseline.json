@@ -1,0 +1,76 @@
+{
+  "capturedAt": "2026-12-09T12:55:21.100Z",
+  "base": "https://www.ahibinsurance.com",
+  "tool": "Playwright (headless Chrome) against the live site, before the cookie-consent branch",
+  "notes": "Every route was loaded to network idle. Contact and personal-quote fields were typed into. Forms were not submitted, so FormSubmit was not called. No Google Analytics, Tag Manager, advertising pixel, captcha, or Vercel Analytics request was observed.",
+  "routes": [
+    "/",
+    "/about",
+    "/quote",
+    "/quote/personal",
+    "/quote/commercial",
+    "/quote/thanks",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/coverage",
+    "/commercial",
+    "/transportation",
+    "/trucks",
+    "/clients",
+    "/card",
+    "/faq"
+  ],
+  "onEveryPageLoad": [
+    {
+      "host": "fonts.googleapis.com",
+      "what": "Stylesheet for Outfit and Playfair Display",
+      "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+    },
+    {
+      "host": "fonts.gstatic.com",
+      "what": "Font files for Outfit and Playfair Display",
+      "urls": [
+        "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+        "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2"
+      ]
+    },
+    {
+      "host": "grok.com",
+      "what": "Platform script injected into every HTML document",
+      "url": "https://grok.com/grok-app-builder/extensions.js"
+    }
+  ],
+  "contactPageOnly": [
+    {
+      "host": "maps.google.com",
+      "what": "Embedded map iframe"
+    },
+    {
+      "host": "www.google.com",
+      "what": "Embedded map document (maps/embed)"
+    },
+    {
+      "host": "maps.gstatic.com",
+      "what": "Maps embed script"
+    },
+    {
+      "host": "maps.googleapis.com",
+      "what": "Maps JavaScript API and telemetry (gen_204)"
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "what": "A second font stylesheet requested from inside the map embed"
+    }
+  ],
+  "formInteraction": "Typing into the contact form and the personal quote form added no third-party hosts.",
+  "notObserved": [
+    "Google Analytics",
+    "Google Tag Manager",
+    "advertising pixels",
+    "captcha widgets",
+    "Vercel Analytics",
+    "Vercel Speed Insights",
+    "FormSubmit (no submit was sent)"
+  ]
+}
