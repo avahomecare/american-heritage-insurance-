@@ -34,7 +34,9 @@ test("injects the extensions script without a project id", () => {
     appName: "Demo",
     projectId: "",
   });
-  assert.match(out, /src="https:\/\/grok\.com\/grok-app-builder\/extensions\.js" defer/);
+  assert.match(out, /type="text\/plain"/);
+  assert.match(out, /data-src="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
+  assert.doesNotMatch(out, /\ssrc="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
   assert.doesNotMatch(out, /grok-project-id/);
   assert.doesNotMatch(out, /data-project-id/);
   assert.doesNotMatch(out, /property="grok:app_id"/);
@@ -407,8 +409,29 @@ test("keeps the extensions script on commercial when the deployer enables it", (
       appName: "Demo",
       projectId: "proj-123",
     });
-    assert.match(out, /src="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
+    assert.match(out, /type="text\/plain"/);
+    assert.match(out, /data-consent="non-essential"/);
+    assert.match(out, /data-src="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
     assert.match(out, /data-project-id="proj-123"/);
+    assert.doesNotMatch(out, /\ssrc="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
+  } finally {
+    if (previous === undefined) delete process.env.VITE_GROK_EXTENSIONS;
+    else process.env.VITE_GROK_EXTENSIONS = previous;
+  }
+});
+
+test("rewrites an executable extensions script so it cannot load before consent", () => {
+  const previous = process.env.VITE_GROK_EXTENSIONS;
+  process.env.VITE_GROK_EXTENSIONS = "1";
+  try {
+    const baked =
+      '<html><head><script src="https://grok.com/grok-app-builder/extensions.js" data-project-id="old" defer></script></head></html>';
+    const out = injectGrokPwaHead(baked, { appName: "Demo", projectId: "proj-123" });
+    assert.match(out, /data-src="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
+    assert.doesNotMatch(out, /\ssrc="https:\/\/grok\.com\/grok-app-builder\/extensions\.js"/);
+    assert.equal(out.split("extensions.js").length - 1, 1);
+    const twice = injectGrokPwaHead(out, { appName: "Demo", projectId: "proj-123" });
+    assert.equal(out, twice);
   } finally {
     if (previous === undefined) delete process.env.VITE_GROK_EXTENSIONS;
     else process.env.VITE_GROK_EXTENSIONS = previous;

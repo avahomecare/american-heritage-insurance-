@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Logo } from "@/components/logo";
 import { licenses, office } from "@/lib/content";
 
@@ -18,6 +19,7 @@ const agency = [
 ] as const;
 
 const linkClass = "inline-flex min-h-11 items-center text-white hover:text-[#c4a36a]";
+const legalLink = "inline-flex min-h-11 items-center bg-transparent p-0 text-white underline-offset-4 hover:underline";
 
 export function SiteFooter() {
   return (
@@ -96,15 +98,19 @@ export function SiteFooter() {
           </p>
           <div className="flex flex-col gap-1 text-sm text-[#e7e1d6]">
             <p>Colorado Agency License #{licenses.agencyNumber}</p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Link to="/privacy" className="text-white underline-offset-4 hover:underline">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Link to="/privacy" className={legalLink}>
                 Privacy
               </Link>
-              <Link to="/terms" className="text-white underline-offset-4 hover:underline">
+              <Link to="/cookies" className={legalLink}>
+                Cookie policy
+              </Link>
+              <CookieSettingsButton className={legalLink} />
+              <Link to="/terms" className={legalLink}>
                 Terms
               </Link>
               <span>© {new Date().getFullYear()} American Heritage Insurance Brokers, Inc.</span>
-            </p>
+            </div>
           </div>
         </div>
       </div>

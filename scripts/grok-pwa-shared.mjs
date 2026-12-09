@@ -232,6 +232,27 @@ export function grokXCreatorHeadTags(creator = readXCreator(), creatorId = readX
   ];
 }
 
+/**
+ * Non-executable placeholder for the platform credit script.
+ * A real `src` would contact grok.com while the HTML is parsed, before the
+ * visitor chooses. The site's consent banner promotes this tag after Accept.
+ */
+export function blockedGrokExtensionsTag(projectId = "") {
+  const raw = String(projectId ?? "").trim();
+  const id = raw ? ` data-project-id="${escapeHtml(raw)}"` : "";
+  return `<script type="text/plain" data-consent="non-essential" data-src="${GROK_EXTENSIONS_SCRIPT_SRC}"${id}></script>`;
+}
+
+/** Turn an executable extensions.js tag into the consent placeholder. */
+export function blockExecutableExtensionsScript(html) {
+  return String(html).replace(/<script\b([^>]*)>\s*<\/script>/gi, (full, attrs) => {
+    if (!/\/grok-app-builder\/extensions\.js/i.test(attrs)) return full;
+    if (!/(?:^|\s)src\s*=\s*["'][^"']*\/grok-app-builder\/extensions\.js/i.test(attrs)) return full;
+    const project = attrs.match(/data-project-id\s*=\s*["']([^"']*)["']/i);
+    return blockedGrokExtensionsTag(project ? project[1] : "");
+  });
+}
+
 /** Platform "Created with Grok" banner — injected into every HTML document. */
 export function grokExtensionsHeadTags(projectId = readGrokProjectId()) {
   const id = escapeHtml(projectId);
@@ -240,11 +261,7 @@ export function grokExtensionsHeadTags(projectId = readGrokProjectId()) {
     tags.push(`<meta name="grok-project-id" content="${id}">`);
   }
   if (!readGrokExtensionsEnabled()) return tags;
-  tags.push(
-    `<script src="${GROK_EXTENSIONS_SCRIPT_SRC}"${
-      projectId ? ` data-project-id="${id}"` : ""
-    } defer></script>`,
-  );
+  tags.push(blockedGrokExtensionsTag(projectId));
   return tags;
 }
 
@@ -446,7 +463,9 @@ export function injectGrokPwaHead(html, ctx = {}) {
     documentTitle,
   );
   let next = stripShareMetaTags(html);
-  if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
+  next = readGrokExtensionsEnabled()
+    ? blockExecutableExtensionsScript(next)
+    : stripGrokExtensionsScript(next);
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
