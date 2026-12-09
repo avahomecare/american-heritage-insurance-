@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FadedAside } from "@/components/faded-aside";
 import { PageShell } from "@/components/page-shell";
 import { office } from "@/lib/content";
@@ -26,10 +26,15 @@ function ContactPage() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const honey = useRef<HTMLInputElement>(null);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setError("");
+    if (honey.current?.value) {
+      setSent(true);
+      return;
+    }
     if (!name.trim()) {
       setError("Add your name so we know who to call back.");
       return;
@@ -115,6 +120,9 @@ function ContactPage() {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="relative z-10 border border-line bg-cream p-6" noValidate>
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <input ref={honey} type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+              </div>
               <h2 className="text-2xl text-ink">Send a message</h2>
               <label className="mt-5 block">
                 <span className="mb-2 block text-base text-ink">Name</span>
